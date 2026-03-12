@@ -17,7 +17,7 @@ export default function LoginPage() {
       // Save JWT token
       localStorage.setItem("token", data.access_token);
 
-      navigate("/bonds");
+      navigate("/dashboard");
     } catch (error) {
       alert("Invalid credentials");
       console.error(error);

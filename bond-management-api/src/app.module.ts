@@ -5,10 +5,13 @@ import { AuthModule } from "./auth/auth.modules";
 import { EmployeesModule } from "./employees/employees.module";
 import { BondsModule } from "./bonds/bonds.module";
 import { TrainingsModule } from "./trainings/trainings.module";
+import { ScheduleModule } from "@nestjs/schedule";
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(), // for scheduled tasks like bond status updates
+
 
     TypeOrmModule.forRoot({
       type: "postgres",

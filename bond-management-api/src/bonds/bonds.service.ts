@@ -62,7 +62,28 @@ export class BondsService {
     return this.bondRepo.save(bond);
   }
 
-  async findAll() {
-    return this.bondRepo.find({ order: { createdAt: "DESC" } });
-  }
+async findAll() {
+  const bonds = await this.bondRepo.find({
+    relations: ["employee", "training", "createdBy"],
+    order: { createdAt: "DESC" },
+  });
+
+  const today = new Date();
+
+  return bonds.map((bond) => {
+    const expiry = new Date(bond.expiryDate);
+
+    let status = bond.status;
+
+    if (status !== BondStatus.BREACHED) {
+      status = expiry >= today ? BondStatus.ACTIVE : BondStatus.COMPLETED;
+    }
+
+    return {
+      ...bond,
+      status,
+    };
+  });
+}
+
 }

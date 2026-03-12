@@ -27,6 +27,8 @@ export class User {
     type: "enum",
     enum: UserRole,
     default: UserRole.HR,
+    
+
   })
   role: UserRole;
 

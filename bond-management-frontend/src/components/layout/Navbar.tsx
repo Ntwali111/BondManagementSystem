@@ -7,14 +7,26 @@ export default function Navbar() {
     localStorage.removeItem("token");
     navigate("/login", { replace: true });
   };
+
   return (
     <nav className="bg-gray-900 text-white px-6 py-4 shadow-md">
       <div className="flex justify-between items-center">
-        <h1 className="text-xl font-bold tracking-wide">
-          Bond Management System
-        </h1>
+       <Link to="/" className="text-xl font-bold tracking-wide">
+  Bond Management System
+</Link>
+
 
         <div className="space-x-6 text-sm">
+          
+          
+          <Link to="/" className="hover:text-blue-400 transition">
+            Dashboard
+          </Link>
+
+          <Link to="/employees" className="hover:text-blue-400 transition">
+            Employees
+          </Link>
+
           <Link to="/trainings" className="hover:text-blue-400 transition">
             Trainings
           </Link>
@@ -22,9 +34,7 @@ export default function Navbar() {
           <Link to="/bonds" className="hover:text-blue-400 transition">
             Bonds
           </Link>
-          <Link to="/employees" className="hover:text-blue-400 transition">
-            Employees
-          </Link>
+
           <button
             onClick={handleLogout}
             className="hover:text-red-400 transition"

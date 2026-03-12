@@ -1,3 +1,4 @@
+import DashboardPage from "./pages/DashboardPage";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -10,10 +11,11 @@ import EmployeesPage from "./pages/EmployeesPage";
 function App() {
   return (
     <Routes>
-      {/* Public route */}
+      {/* Public route */} 
       <Route path="/login" element={<LoginPage />} />
-
+  
       {/* Protected routes */}
+      <Route path="/dashboard" element={<DashboardPage />} />
       <Route
         path="/bonds"
         element={
@@ -50,13 +52,13 @@ function App() {
       <Route
         path="/"
         element={
-          <ProtectedRoute>
-            <Layout>
-              <BondsPage />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
+        <ProtectedRoute>
+        <Layout>
+        <DashboardPage />
+        </Layout>
+       </ProtectedRoute>
+       }
+       />
     </Routes>
   );
 }
